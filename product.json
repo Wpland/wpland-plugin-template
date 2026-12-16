@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Wpland/.github/main/schemas/product.schema.json",
+  "schema_version": 1,
+  "catalog_slug": "wpland-plugin-template",
+  "wc_slug": "wpland-plugin-template",
+  "code_repo": "Wpland/wpland-plugin-template",
+  "type": "plugin",
+  "name": {
+    "en": "WPLand Plugin Template"
+  },
+  "tagline": {
+    "en": ""
+  },
+  "short_description": {
+    "en": "Starter template for WPLand WordPress plugins."
+  },
+  "features": [],
+  "use_cases": [],
+  "faq": [],
+  "audience": {
+    "regular_users": [],
+    "vibe_coders": []
+  },
+  "demo_url": null,
+  "video_url": null,
+  "product_page": null,
+  "requirements_notes": {
+    "en": "WPLand Core is included in the plugin; a separate install is not required."
+  },
+  "ai_guide": "wpland-plugin-template/AI-GUIDE.md",
+  "description_sections": [
+    {
+      "id": "opener",
+      "body": {
+        "en": ""
+      }
+    },
+    {
+      "id": "audience",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      },
+      "items": []
+    },
+    {
+      "id": "how_it_works",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      },
+      "steps": [
+        {
+          "en": ""
+        },
+        {
+          "en": ""
+        },
+        {
+          "en": ""
+        }
+      ]
+    },
+    {
+      "id": "key_features",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      }
+    },
+    {
+      "id": "use_cases",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      }
+    },
+    {
+      "id": "why_wpland",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      },
+      "items": []
+    },
+    {
+      "id": "requirements",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      },
+      "items": []
+    },
+    {
+      "id": "cta",
+      "body": {
+        "en": ""
+      },
+      "heading": {
+        "en": ""
+      }
+    }
+  ]
+}

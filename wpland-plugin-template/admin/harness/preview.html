@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>WPLand Plugin Template harness</title>
+  <link rel="stylesheet" href="wp/common.css" />
+  <link rel="stylesheet" href="wp/forms.css" />
+  <link rel="stylesheet" href="wp/buttons.css" />
+  <link rel="stylesheet" href="../../assets/admin/admin.css" />
+  <link rel="stylesheet" href="../../assets/admin-shell.css" />
+</head>
+<body class="wp-admin">
+  <div id="wpbody-content">
+    <div id="wpland-pt-wrap" class="wrap">
+      <div id="wpland-pt-admin" class="wpland-pt-admin" dir="ltr"></div>
+    </div>
+  </div>
+  <script>
+    window.wplandPtAdmin = {
+      namespace: "wpland-pt/v1",
+      nonce: "harness",
+      locale: "en_US",
+      rtl: false,
+      currency: ""
+    };
+  </script>
+  <script src="../../assets/admin/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+@import "react-day-picker/style.css";
+/*
+ * Scoped admin theme. Preflight is not imported, so wp-admin's base styles stay.
+ * A build step prefixes Tailwind utilities with #wpland-pt-admin.
+ * The rules below this file's @layer block are unlayered on purpose: an
+ * unlayered id beats wp-admin forms.css, common.css, and buttons.css.
+ */
+@layer theme, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "./**/*.{tsx,ts}";
+
+@theme inline {
+  --color-background: var(--wpland-color-canvas);
+  --color-foreground: var(--wpland-color-ink);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--wpland-color-ink);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--wpland-color-ink);
+  --color-primary: var(--wpland-color-brand);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #fff7ed;
+  --color-secondary-foreground: var(--wpland-color-ink);
+  --color-muted: #fff7ed;
+  --color-muted-foreground: #667585;
+  --color-accent: #fff7ed;
+  --color-accent-foreground: var(--wpland-color-ink);
+  --color-destructive: var(--wpland-color-danger);
+  --color-success: #147b65;
+  --color-warning: #9a6b12;
+  --color-border: #dce4ed;
+  --color-input: #dce4ed;
+  --color-ring: var(--wpland-color-brand);
+  --color-brand: var(--wpland-color-brand);
+  --color-brand-foreground: #ffffff;
+  --color-field: #ffffff;
+  --radius-control: var(--wpland-radius-md);
+  --radius-field: var(--wpland-radius-md);
+  --radius-surface: var(--wpland-radius-lg);
+  --radius-overlay: var(--wpland-radius-lg);
+  --border-width-line: 1px;
+  --border-width-line-field: 1px;
+  --shadow-control: 0 1px 2px rgb(38 50 62 / 8%);
+  --shadow-press: none;
+  --shadow-field: none;
+  --shadow-surface: 0 1px 2px rgb(38 50 62 / 6%);
+  --shadow-overlay: 0 16px 40px rgb(38 50 62 / 18%);
+  --ease-motion: cubic-bezier(0.2, 0, 0, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+#wpland-pt-admin {
+  --wpland-color-brand: #f97316;
+  --wpland-color-brand-strong: #ea580c;
+  --wpland-color-brand-hover: #c2410c;
+  --wpland-color-brand-active: #9a3412;
+  --wpland-color-brand-soft: #fff7ed;
+  --wpland-spacing: 0.25rem;
+  --wpland-radius-md: 0.375rem;
+  --wpland-radius-lg: 0.5rem;
+  --wpland-color-canvas: #f5f7fb;
+  --wpland-color-ink: #26323e;
+  --wpland-color-danger: #b44555;
+  --motion: 160ms;
+  --shape-control: var(--wpland-radius-md);
+  --shape-field: var(--wpland-radius-md);
+  --line: 1px;
+  --line-field: 1px;
+  --field: #ffffff;
+  --depth-control: 0 1px 2px rgb(38 50 62 / 8%);
+  --depth-press: none;
+  --depth-field: none;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --color-primary: var(--wpland-color-brand-strong);
+  --color-brand: var(--wpland-color-brand-strong);
+  --color-ring: var(--wpland-color-brand);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--wpland-color-canvas);
+  color: var(--wpland-color-ink);
+  padding: 20px;
+}
+
+/*
+ * Beat wp-admin common.css / forms.css / buttons.css. Preflight is off, so
+ * those rules restyle button, input, select and textarea. An id beats
+ * .wp-core-ui .button. These declarations stay unlayered so they also beat
+ * Tailwind utilities that would otherwise lose to wp-admin.
+ */
+#wpland-pt-admin button,
+#wpland-pt-admin input,
+#wpland-pt-admin select,
+#wpland-pt-admin textarea,
+#wpland-pt-admin a {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+#wpland-pt-admin button,
+#wpland-pt-admin input,
+#wpland-pt-admin select,
+#wpland-pt-admin textarea {
+  line-height: 1.4;
+}
+
+#wpland-pt-admin a {
+  text-decoration: none;
+}
+
+#wpland-pt-admin select,
+#wpland-pt-admin textarea,
+#wpland-pt-admin input[type="text"],
+#wpland-pt-admin input[type="password"],
+#wpland-pt-admin input[type="search"],
+#wpland-pt-admin input[type="datetime-local"],
+#wpland-pt-admin input:not([type]),
+#wpland-pt-admin .wpland-select,
+#wpland-pt-admin .wpland-select select {
+  width: 100%;
+  max-width: 100%;
+}
+
+#wpland-pt-admin .wpland-select {
+  position: relative;
+  display: block;
+}
+
+#wpland-pt-admin .wpland-select svg {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+#wpland-pt-admin button:not([role="switch"]):not([role="checkbox"]):not([role="tab"]) {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  gap: 0.5rem;
+}
+
+#wpland-pt-admin button[role="tab"] {
+  min-height: 0;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #667585;
+  font-weight: 500;
+}
+
+#wpland-pt-admin button[role="tab"][aria-selected="true"] {
+  color: #26323e;
+  border-bottom-color: var(--wpland-color-brand-strong);
+  font-weight: 700;
+}
+
+#wpland-pt-admin input[type="text"],
+#wpland-pt-admin input[type="password"],
+#wpland-pt-admin input[type="search"],
+#wpland-pt-admin input[type="datetime-local"],
+#wpland-pt-admin input:not([type]),
+#wpland-pt-admin textarea,
+#wpland-pt-admin select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #dce4ed;
+  border-radius: 0.375rem;
+  color: #26323e;
+  box-shadow: none;
+}
+
+#wpland-pt-admin select {
+  padding-inline-end: 2.25rem;
+}
+
+#wpland-pt-admin button[role="switch"] {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  line-height: 0;
+  overflow: hidden;
+}
+
+#wpland-pt-admin button[role="switch"][aria-checked="false"] {
+  background-color: #d6dde6;
+}
+
+#wpland-pt-admin button[role="switch"][aria-checked="true"] {
+  background-color: var(--wpland-color-brand-strong);
+}
+
+#wpland-pt-admin button[role="switch"] > span {
+  position: absolute;
+  top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(38 50 62 / 28%);
+  transform: none;
+}
+
+#wpland-pt-admin button[role="switch"][aria-checked="false"] > span {
+  inset-inline-start: 0.125rem;
+  inset-inline-end: auto;
+}
+
+#wpland-pt-admin button[role="switch"][aria-checked="true"] > span {
+  inset-inline-start: auto;
+  inset-inline-end: 0.125rem;
+}
+
+#wpland-pt-admin button[role="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #dce4ed;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #fff;
+}
+
+#wpland-pt-admin button[role="checkbox"][aria-checked="true"],
+#wpland-pt-admin button[role="checkbox"][aria-checked="mixed"] {
+  background: var(--wpland-color-brand-strong);
+  border-color: var(--wpland-color-brand-strong);
+}
+
+#wpland-pt-admin button.bg-transparent {
+  background: #fff;
+  border: 1px solid #dce4ed;
+  color: #26323e;
+}
+
+#wpland-pt-admin button.bg-transparent:hover {
+  background: var(--wpland-color-brand-soft);
+  border-color: var(--wpland-color-brand-strong);
+  color: var(--wpland-color-brand-active);
+}
+
+#wpland-pt-admin button.bg-primary,
+#wpland-pt-admin button.bg-brand {
+  color: #fff;
+  background-color: var(--wpland-color-brand-strong);
+}
+
+#wpland-pt-admin button.bg-primary:hover,
+#wpland-pt-admin button.bg-brand:hover {
+  background-color: var(--wpland-color-brand-hover);
+  color: #fff;
+}
+
+#wpland-pt-admin button.bg-primary:active,
+#wpland-pt-admin button.bg-brand:active {
+  background-color: var(--wpland-color-brand-active);
+  color: #fff;
+}
+
+#wpland-pt-admin button:focus-visible,
+#wpland-pt-admin input:focus-visible,
+#wpland-pt-admin select:focus-visible,
+#wpland-pt-admin textarea:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35);
+}
+
+#wpland-pt-admin h1,
+#wpland-pt-admin h2,
+#wpland-pt-admin h3,
+#wpland-pt-admin p {
+  padding: 0;
+  color: inherit;
+}
+
+#wpland-pt-admin table {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  background: transparent;
+  box-shadow: none;
+}
+
+#wpland-pt-admin .wpland-progress {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 3px;
+  margin: -20px -20px 16px;
+  overflow: hidden;
+  background: transparent;
+}
+
+#wpland-pt-admin .wpland-progress[data-active="1"] {
+  background: var(--wpland-color-brand-soft);
+}
+
+#wpland-pt-admin .wpland-progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--wpland-color-brand-strong);
+  opacity: 0;
+}
+
+#wpland-pt-admin .wpland-progress[data-active="1"] span {
+  opacity: 1;
+  animation: wpland-pt-bar 1s ease-in-out infinite;
+}
+
+#wpland-pt-admin .wpland-spin {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 999px;
+  animation: wpland-pt-spin 0.7s linear infinite;
+}
+
+@keyframes wpland-pt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wpland-pt-bar {
+  0% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(-220%);
+  }
+}
+
+.wpland-ltr {
+  direction: ltr;
+  text-align: left;
+}

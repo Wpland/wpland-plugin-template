@@ -1,0 +1,23 @@
+# szepeviktor/phpstan-wordpress is loaded automatically by phpstan/extension-installer.
+parameters:
+	level: 6
+	phpVersion: 80100
+	paths:
+		- wpland-plugin-template.php
+		- uninstall.php
+		- bootstrap
+		- pages
+		- routes
+		- app
+		- src
+		- hooks
+		- crons
+		- database
+	excludePaths:
+		- vendor
+	scanFiles:
+		- wpland-plugin-template.php
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+		- tests/stubs/wpland-core.php
+	treatPhpDocTypesAsCertain: false

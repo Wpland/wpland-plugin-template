@@ -1,0 +1,96 @@
+name: Plugin Check
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  template-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: wpland-plugin-template/package-lock.json
+
+      - name: PHP syntax (8.1)
+        run: bash scripts/lint-php.sh
+
+      - name: Header, product.json, and AI-GUIDE versions
+        run: php scripts/check-catalog.php
+
+      - name: Rebuild admin assets and fail if they are stale
+        working-directory: wpland-plugin-template
+        run: |
+          npm ci
+          npm run build
+          node admin/harness/check-reset.mjs
+          git diff --exit-code -- assets/admin
+
+      - name: Install WP-CLI
+        run: |
+          curl -fsSL -o "$HOME/wp-cli.phar" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x "$HOME/wp-cli.phar"
+          sudo mv "$HOME/wp-cli.phar" /usr/local/bin/wp
+
+      - name: Translation catalog is current
+        working-directory: wpland-plugin-template
+        run: npm run i18n:check
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: wpland-plugin-template/package-lock.json
+
+      - name: Build admin assets
+        working-directory: wpland-plugin-template
+        run: |
+          npm ci
+          npm run build
+
+      # Check what customers get: stage the plugin without dev files (same idea as the release zip).
+      - name: Stage distributable plugin
+        run: |
+          mkdir -p dist
+          rsync -a \
+            --exclude-from=wpland-plugin-template/.distignore \
+            --exclude='.*' --exclude='node_modules' --exclude='vendor' \
+            --exclude='composer.json' --exclude='composer.lock' --exclude='package.json' --exclude='package-lock.json' \
+            --exclude='phpcs.xml.dist' --exclude='phpstan.neon.dist' --exclude='phpunit.xml.dist' \
+            wpland-plugin-template/ dist/wpland-plugin-template/
+
+      # wp-env would read the project's dev .wp-env.json (which already mounts the plugin);
+      # the action builds its own config.
+      - name: Use the action's own wp-env config
+        run: rm -f .wp-env.json
+
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: dist/wpland-plugin-template
+          # Upstream WPLand Core is vendored as-is. It is not rewritten to this repo's PHPCS rules.
+          exclude-directories: lib/wpland-core
+          # Update URI is intentional (plugins are distributed from wpland.org, not WordPress.org),
+          # and load_plugin_textdomain() is needed outside WordPress.org. After renaming the
+          # template, "trademarked_term" no longer applies; remove it from this list if you like.
+          ignore-codes: plugin_updater_detected,trademarked_term,PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound

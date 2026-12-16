@@ -1,0 +1,35 @@
+# WPLand release config (project layout: the plugin lives in a subfolder).
+# Schema: https://github.com/Wpland/.github/blob/main/docs/wordpress-release.md
+slug: wpland-plugin-template
+zip_slug: wpland-plugin-template
+type: plugin
+plugin_dir: wpland-plugin-template
+main: wpland-plugin-template.php
+
+node:
+  enabled: true
+  dir: wpland-plugin-template
+  version: "22"
+  install: ci
+  script: build
+
+composer:
+  enabled: false
+  dir: wpland-plugin-template
+
+exclude: []
+keep:
+  - wpland-plugin-template.php
+  - readme.txt
+  - index.php
+  - src/index.php
+  - LICENSE
+  - AI-GUIDE.md
+  - languages
+
+use_package_sh: false
+use_distignore: true
+include_vendor: false
+allow_tests: false
+copy_root_files: false
+max_zip_mb: 50

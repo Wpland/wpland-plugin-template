@@ -1,0 +1,11 @@
+# Used by the WPLand release packer (and wp dist-archive). Paths are relative to
+# the plugin folder, written WITHOUT a leading slash.
+development
+admin
+tests
+bin
+node_modules
+.phpunit.cache
+*.map
+
+# AI-GUIDE.md must ship in the zip — do not add it or a blanket *.md rule.
